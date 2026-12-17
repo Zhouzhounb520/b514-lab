@@ -71,7 +71,7 @@ svg.line{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:roun
 // 仅在访客浏览器中解密。每次进入重新验证，服务端只接收静态文件请求。
 (()=>{
  'use strict';
- const versions={"p0":"51d239961753e6eb","p1":"dbdd0f75a37c7955","p2":"f5ab2569c69e514e","p3":"078300dc6b5e3708","p4":"f2dfc1304efe999a","m0":"8a0e6be7ccc2a638","m1":"4758bcebb446329a","m2":"f9268298c9c3a628","m3":"5e69ae47f44bc3a1","entry":"2ef2860bfaae64c7"},salt=new Uint8Array([200,105,99,74,240,119,101,129,75,141,156,226,72,178,234,67]);
+ const versions={"p0":"3f86491441260540","p1":"d4672cfa0ebc073f","p2":"748e9442aa9eccd2","p3":"c494e5932c76cb83","p4":"197bef8bceeb0774","m0":"da18c6d38db27d35","m1":"9dfe8da5ccf85637","m2":"8c8312e3a3dd4517","m3":"0a8e2fce59df0375","entry":"dae992f4429f31ab"},salt=new Uint8Array([213,246,95,134,119,247,191,98,63,51,218,135,109,114,50,149]);
  const $=id=>document.getElementById(id);
  const form=$('auth'),pw=$('password'),view=$('view'),go=$('go'),notice=$('notice');
  const status=s=>{go.firstChild.textContent=s};
