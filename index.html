@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eff3f7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath fill='%23659bff' d='M22 1 41 11.8 22 22.6 3 11.8Z'/%3E%3Cpath fill='%23285fe4' d='M3 15 20.6 25v18L3 32.8Z'/%3E%3Cpath fill='%231644a9' d='m23.4 25 17.6-10v17.8L23.4 43Z'/%3E%3C/svg%3E">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<title>B514 虚拟实验室 · 访客验证</title>
+<style>
+body .info p,body label,body #notice{font-size:14px}body #go{font-size:16px}body #go svg{display:none}
+
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 38%,#fcfdff,#e8eff8 86%);color:#182d4b;font:14px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;padding:22px}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(#718ca832 .78px,transparent 1px) 0 0 / 21px 21px;pointer-events:none}
+main{width:min(100%,402px);border:1px solid #fff;border-radius:24px;background:#fff;box-shadow:0 20px 68px #25426c17,0 1px 3px #24486114;overflow:hidden;position:relative}
+.art{height:154px;background:linear-gradient(#e1edff,#f2f7ff 67%,#fff);position:relative}
+.art>svg{width:100%;height:100%;display:block}
+.info{text-align:center}h1,p{margin:0}h1{font-size:23px;font-weight:650;letter-spacing:.5px}
+h1 b{letter-spacing:-.6px;font-size:28px;margin-right:10px;font-weight:720}
+.info p{font-size:13px;color:#697f9a;margin-top:4px;letter-spacing:.4px}
+form{padding:28px 35px 34px}
+label{font-weight:600;color:#263e60;font-size:13px;display:block;margin-bottom:8px}
+.field{position:relative;border-radius:10px;border:1px solid #cdd9e9;display:flex;align-items:center;padding-left:14px;color:#7488a2;background:#fbfcff}
+.field:focus-within{border-color:#2a67ee;box-shadow:0 0 0 3px #2c64e318}
+.field.bad{border-color:#ca4755}
+input{min-width:0;flex:1;padding:0 10px;height:47px;font:16px "Segoe UI","Microsoft YaHei",sans-serif;background:none;border:0;outline:none;color:#173451}
+input::placeholder{font-size:14px;color:#91a1b7}
+button{color:inherit;background:none;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;font:inherit;border-radius:10px}
+#view{width:43px;height:45px}#view:hover{color:#1b58ce}
+#go{width:100%;color:white;background:#205ce0;height:47px;gap:10px;font-size:15px;font-weight:600;box-shadow:0 6px 12px #205ce029;transition:background .15s}
+#go:hover{background:#174dc2}#go:disabled{opacity:.7;cursor:wait}
+svg.line{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;width:19px;height:19px}
+#notice{min-height:29px;font-size:12px;color:#bb3e46;padding:4px 0}
+@media(max-width:445px){form{padding:23px 24px 28px}.art{height:135px}}
+@media(max-height:555px){body{padding:12px}.art{height:88px}form{padding:12px 25px 20px}.info p{display:none}}
+</style>
+</head><body>
+<main>
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 400 154" fill="none">
+<defs>
+ <pattern id="grid" width="58" height="32" patternUnits="userSpaceOnUse" x="26" y="9"><path d="M0 0 58 32M0 32 58 0" stroke="#7ba4e6" opacity=".34" stroke-width=".9"/></pattern>
+ <radialGradient id="fade"><stop offset="0" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+ <mask id="soft"><ellipse cx="200" cy="90" rx="215" ry="88" fill="url(#fade)"/></mask>
+ <linearGradient id="cap" x1="0" x2="0" y1="32" y2="88" gradientUnits="userSpaceOnUse"><stop stop-color="#89bcff"/><stop offset="1" stop-color="#407ff2"/></linearGradient>
+</defs>
+<path d="M0 0H400V154H0Z" fill="url(#grid)" mask="url(#soft)"/>
+<path d="m200 59 89 48-89 47-89-47Z" stroke="#b7d2ff" stroke-dasharray="4 4"/>
+<path d="m200 73 65 34-65 34-65-34Z" fill="#d5e6ff" stroke="#93b8f5"/>
+<path d="M153 53v55l47 26 47-26V53l-47-26Z" fill="#fff" stroke="#accaff"/>
+<path d="m200 28 46 25-46 25-46-25Z" fill="url(#cap)"/>
+<path d="m154 57 44 24v51l-44-25Z" fill="#2a63df"/><path d="m202 81 44-24v50l-44 25Z" fill="#1247bb"/>
+<path d="m200 42 20 11-20 11-20-11Z" fill="#f6faff"/><path d="m166 77 20 11v22l-20-11Z" fill="#eff7ff"/>
+<path d="m213 88 20-11v22l-20 11Z" fill="#5888ed"/>
+<g stroke="#8ab4fa" stroke-dasharray="3 4"><path d="M153 53 95 85v22M247 53l58 32v22M200 27V8"/></g>
+<g fill="#fff" stroke="#7da8f3" stroke-width="1.6"><circle cx="95" cy="85" r="3.2"/><circle cx="305" cy="85" r="3.2"/><circle cx="135" cy="107" r="3"/><circle cx="265" cy="107" r="3"/></g>
+</svg></div>
+<div class="info"><h1><b>B514</b>虚拟实验室</h1><p>实验室成员专用，请勿转发密码</p></div>
+<form id="auth" autocomplete="off">
+<label for="password">访客密码</label>
+<div class="field">
+<svg class="line" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg>
+<input type="password" id="password" disabled required autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="请输入访客密码" aria-describedby="notice">
+<button id="view" disabled type="button" aria-label="显示密码"><svg class="line" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path id="slash" d="M4 4 20 20" visibility="hidden"/></svg></button>
+</div>
+<div id="notice" role="alert" aria-live="polite"></div>
+<button type="submit" id="go" disabled><span>正在载入…</span><svg class="line" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+<noscript>请启用 JavaScript 打开交互模型。</noscript></form>
+</main>
+<script>
+// 仅在访客浏览器中解密。每次进入重新验证，服务端只接收静态文件请求。
+(()=>{
+ 'use strict';
+ const versions={"p0":"b70555d65cd8ffac","p1":"21973077e5ed770e","p2":"5ae2ab55af8c9a9c","m0":"4730d351dbdd8471","m1":"33107ffb526605da","m2":"cc2509eb2270683d","m3":"579366a8ba2edbbe","entry":"7aa8bb372a6c7688"},salt=new Uint8Array([45,252,128,77,165,70,156,3,17,25,43,43,153,154,186,108]);
+ const $=id=>document.getElementById(id);
+ const form=$('auth'),pw=$('password'),view=$('view'),go=$('go'),notice=$('notice');
+ const status=s=>{go.firstChild.textContent=s};
+ status('进入实验室');
+ if(!window.isSecureContext||!window.crypto?.subtle){
+  notice.textContent='请使用浏览器打开完整的 HTTPS 网址。';return
+ }
+ pw.disabled=false;view.disabled=false;go.disabled=false;
+ view.onclick=()=>{
+  const show=pw.type==='password';
+  pw.type=show?'text':'password';view.setAttribute('aria-label',show?'隐藏密码':'显示密码');
+  $('slash').setAttribute('visibility',show?'visible':'hidden');pw.focus()
+ };
+ pw.oninput=()=>{notice.textContent='';pw.parentElement.classList.remove('bad')};
+ const enc=new TextEncoder();
+ form.onsubmit=async e=>{
+  e.preventDefault();if(go.disabled)return;
+  go.disabled=true;pw.readOnly=true;notice.textContent='';status('正在验证…');
+  let bad=false;
+  try{
+   const base=await crypto.subtle.importKey('raw',enc.encode(pw.value.trim()),'PBKDF2',false,['deriveKey']);
+   const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+   async function load(name){
+    const res=await fetch('./'+name+'.bin?v='+versions[name],{credentials:'same-origin'});
+    if(!res.ok)throw Error();
+    const bytes=new Uint8Array(await res.arrayBuffer());
+    const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+    if(Array.from(hash.subarray(0,8),x=>x.toString(16).padStart(2,'0')).join('')!==versions[name])throw Error();
+    try{
+     return await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12),additionalData:enc.encode(name)},key,bytes.subarray(12));
+    }catch(error){bad=name==='entry';throw error}
+   }
+   const scene=JSON.parse(new TextDecoder().decode(await load('entry')));
+   pw.value='';status('正在载入实验室…');
+   let done=0;
+   const photos=new Blob(await Promise.all(scene.assets.map(async name=>{
+    const buf=await load(name);status('正在载入实拍 '+(++done)+' / '+scene.assets.length);return buf
+   })));
+   let pos=0;
+   const urls=scene.sizes.map(n=>{
+    const start=pos;pos+=n;return URL.createObjectURL(photos.slice(start,pos,'image/jpeg'))
+   });
+   let pending;
+   const loadManual=()=>pending??=Promise.all(scene.manual.map(load)).then(parts=>new Blob(parts,{type:'application/pdf'})).catch(err=>{pending=null;throw err});
+   document.open();
+   window.labPhotos=urls;
+   window.loadLabManual=loadManual;
+   document.write(scene.html);document.close()
+  }catch{
+   pw.readOnly=false;go.disabled=false;status('进入实验室');
+   if(bad){pw.value='';pw.parentElement.classList.add('bad');pw.focus()}
+   notice.textContent=bad?'访客密码不正确，请重试。':'加载失败，请检查网络或刷新后重试。'
+  }
+ }
+})();
+
+</script></body></html>
