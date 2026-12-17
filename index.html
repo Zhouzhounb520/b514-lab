@@ -71,7 +71,7 @@ svg.line{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:roun
 // 仅在访客浏览器中解密。每次进入重新验证，服务端只接收静态文件请求。
 (()=>{
  'use strict';
- const versions={"p0":"e9e85f1e012f1b30","p1":"b554e7e24596eaae","p2":"36afe6f3495a7184","p3":"300859e803e03d4b","m0":"1cd574c168a55611","m1":"fecd9b0daf7cf086","m2":"6d3d2c0304ab72d7","m3":"19f3fc65c4c559c3","entry":"75e4915624b15ed5"},salt=new Uint8Array([142,82,86,142,80,167,143,191,211,203,127,13,144,108,136,60]);
+ const versions={"p0":"de4dd161f4a41e63","p1":"b38af2e8eab99f2e","p2":"194732dcaa9eb8af","p3":"acb623754530951d","m0":"fa32dc85b614d574","m1":"6a4d54960c44ee74","m2":"9b0d63a7c2eadc77","m3":"000d6dc27fae69a1","entry":"387d2c1739512d6d"},salt=new Uint8Array([199,127,152,232,14,216,121,189,23,219,49,39,154,219,69,196]);
  const $=id=>document.getElementById(id);
  const form=$('auth'),pw=$('password'),view=$('view'),go=$('go'),notice=$('notice');
  const status=s=>{go.firstChild.textContent=s};
