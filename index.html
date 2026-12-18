@@ -71,7 +71,7 @@ svg.line{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:roun
 // 仅在访客浏览器中解密。每次进入重新验证，服务端只接收静态文件请求。
 (()=>{
  'use strict';
- const versions={"p0":"2b4528e6db11352f","p1":"73840d9c9cb47d8e","p2":"4e3212cbc0d30e39","p3":"8261f7dacfadd6c0","p4":"03019345ba350109","p5":"77d13f4a82570399","p6":"33ba2c9fbaf4cd2d","p7":"8db065027bf28963","m0":"bf3a236948570f2e","m1":"84e973937222f245","m2":"c5c43e45a3c321ba","m3":"a0585f91d26dbd6e","entry":"e252aa6d7e9f473b"},salt=new Uint8Array([64,80,3,92,143,159,10,99,255,103,33,144,41,46,244,101]);
+ const versions={"p0":"1f907bebf312b628","p1":"b14fdd52aa40855b","p2":"8303fb8b0554a6b8","p3":"601feda39dd3addd","p4":"0f7eec9fa61f5d7c","p5":"40ed46c885595ba4","p6":"a3968159fcf7052b","p7":"df381a34ce539340","m0":"d82675fbf8dea63d","m1":"4aa59e5d08b85e08","m2":"89f1d813c54a1a50","m3":"c30943d508dad682","entry":"99b628f6ac928017"},salt=new Uint8Array([142,126,194,180,148,221,135,106,71,73,199,158,190,206,82,103]);
  const $=id=>document.getElementById(id);
  const form=$('auth'),pw=$('password'),view=$('view'),go=$('go'),notice=$('notice');
  const status=s=>{go.firstChild.textContent=s};
