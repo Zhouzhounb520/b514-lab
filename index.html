@@ -71,7 +71,7 @@ svg.line{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:roun
 // 仅在访客浏览器中解密。每次进入重新验证，服务端只接收静态文件请求。
 (()=>{
  'use strict';
- const versions={"p0":"fe038b9f0fc8be69","p1":"53d729386e0c2233","p2":"4923434cf3ca5450","p3":"504b1391b42bfda3","p4":"ba86f077495a9d52","p5":"67fcdcaf09116537","p6":"63aa9a01b73745df","p7":"6a465b7f536b4d50","p8":"ac912785da015585","p9":"6596deefe2086549","m0":"257b3c6a77b4da06","m1":"485acee4b3518904","m2":"6ddc3a8b5b354107","m3":"f9214f22a22b8b8b","entry":"24e09fe7be7e068b"},salt=new Uint8Array([123,172,108,83,58,169,47,120,149,33,72,226,217,226,48,237]);
+ const versions={"p0":"58b3f9085a5433ff","p1":"3e777e105aabc396","p2":"72b30401eb909476","p3":"73a7c1903929000a","p4":"e7bd52454e5158be","p5":"d024d04580982d4c","p6":"ef19fee1daa6646c","p7":"e8a5d475a966f8c3","p8":"ef90a01ba575a0c4","p9":"8e9ce6740b40f240","m0":"ebce468ffbdb9559","m1":"fc0f1389e6a952d4","m2":"dc2beec88783ac2f","m3":"2da16df49d1bb53e","v0":"364fb299799373d3","v1":"9b3159e8a4b29b8b","v2":"e271bae4de0a3ca9","v3":"e61c9814cdc34abd","v4":"d88af595cab253a1","v5":"654dc01832f0d40a","v6":"f72d33267b4f1339","v7":"f78f3dbf75add714","v8":"a00169126a7c28b6","v9":"e72c0ee7da369995","v10":"d574fbcebc0e69af","v11":"e6eb556c3780bef8","v12":"4904542025ae53c1","v13":"69498d971c102979","v14":"0a159cfe952c339c","v15":"a5c7ca365d026c03","v16":"59b3102bb22b1d83","v17":"6109f12d0faf5cb2","v18":"34bea1c257570619","v19":"16a9f5cedd97e0c9","v20":"696dbdadd2b802cb","v21":"8ce33445a62e869d","v22":"21606c3013e15cf3","v23":"6eebcd7ffd4633e6","v24":"57c994d9f0e90a6a","v25":"6896919cad18afe1","v26":"b9593b477d99d8f7","v27":"e28a9d6aeee69861","v28":"e319d079274932c9","v29":"8823c431a3537cff","entry":"707d2d2f29dff3c9"},salt=new Uint8Array([170,42,164,234,206,232,87,41,221,83,219,204,46,220,154,238]);
  const $=id=>document.getElementById(id);
  const form=$('auth'),pw=$('password'),view=$('view'),go=$('go'),notice=$('notice');
  const status=s=>{go.firstChild.textContent=s};
@@ -116,9 +116,24 @@ svg.line{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:roun
    });
    let pending;
    const loadManual=()=>pending??=Promise.all(scene.manual.map(load)).then(parts=>new Blob(parts,{type:'application/pdf'})).catch(err=>{pending=null;throw err});
+   // 仅在打开播放器后请求视频。关闭播放器后可复用已校验的分片，锁定时随页面一起清除。
+   const movie=scene.video,cache=new Map();
+   function part(i){
+    const name=i<0?movie.init:movie.parts[i];
+    if(!cache.has(name))cache.set(name,load(name).catch(err=>{cache.delete(name);throw err}));
+    return cache.get(name)
+   }
+   async function whole(){
+    const pieces=[await part(-1)];
+    for(let i=0;i<movie.parts.length;i+=4){
+     pieces.push(...await Promise.all(movie.parts.slice(i,i+4).map((_,j)=>part(i+j))))
+    }
+    return new Blob(pieces,{type:'video/mp4'})
+   }
    document.open();
    window.labPhotos=urls;
    window.loadLabManual=loadManual;
+   window.lessonStream={...movie,part,whole};
    document.write(scene.html);document.close()
   }catch{
    pw.readOnly=false;go.disabled=false;status('进入实验室');
