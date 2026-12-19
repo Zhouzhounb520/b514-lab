@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#eff3f7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath fill='%23659bff' d='M22 1 41 11.8 22 22.6 3 11.8Z'/%3E%3Cpath fill='%23285fe4' d='M3 15 20.6 25v18L3 32.8Z'/%3E%3Cpath fill='%231644a9' d='m23.4 25 17.6-10v17.8L23.4 43Z'/%3E%3C/svg%3E">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
-<title>B514 虚拟实验室 V0.35 · 访客验证</title>
+<title>B514 · B709 虚拟实验室 V0.36 · 访客验证</title>
 <style>
 body .info p,body label,body #notice{font-size:14px}body #go{font-size:16px}body #go svg{display:none}
 
@@ -16,9 +16,17 @@ main{width:min(100%,402px);border:1px solid #fff;border-radius:24px;background:#
 .art{height:154px;background:linear-gradient(#e1edff,#f2f7ff 67%,#fff);position:relative}
 .art>svg{width:100%;height:100%;display:block}
 .info{text-align:center}h1,p{margin:0}h1{font-size:23px;font-weight:650;letter-spacing:.5px}
-h1 b{letter-spacing:-.6px;font-size:28px;margin-right:10px;font-weight:720}
 .info p{font-size:13px;color:#697f9a;margin-top:4px;letter-spacing:.4px}
-form{padding:28px 35px 34px}
+form{padding:22px 35px 32px}
+fieldset{margin:0 0 18px;border:none;padding:0;min-width:0;display:flex;gap:10px}
+legend{padding:0;margin:0 0 8px;font-weight:600;color:#263e60}
+fieldset label{flex:1;position:relative;margin:0;cursor:pointer}
+fieldset input{position:absolute;opacity:0;width:1px;height:1px}
+fieldset span{display:block;border:1px solid #d3deec;border-radius:11px;padding:10px 13px;font:700 19px/1.35 "Segoe UI",sans-serif;letter-spacing:.3px}
+fieldset span:after{content:"";position:absolute;top:15px;right:13px;width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px #bdcde2}
+fieldset input:checked+span{background:#f0f6ff;color:#1854ce;border-color:#2364df;box-shadow:0 0 0 1px #2364df}
+fieldset input:checked+span:after{background:#fff;box-shadow:inset 0 0 0 4px #2364df}
+fieldset input:focus-visible+span{outline:3px solid #90b8ff;outline-offset:3px}
 label{font-weight:600;color:#263e60;font-size:13px;display:block;margin-bottom:8px}
 .field{position:relative;border-radius:10px;border:1px solid #cdd9e9;display:flex;align-items:center;padding-left:14px;color:#7488a2;background:#fbfcff}
 .field:focus-within{border-color:#2a67ee;box-shadow:0 0 0 3px #2c64e318}
@@ -33,6 +41,7 @@ svg.line{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:roun
 #notice{min-height:29px;font-size:12px;color:#bb3e46;padding:4px 0}
 @media(max-width:445px){form{padding:23px 24px 28px}.art{height:135px}}
 @media(max-height:555px){body{padding:12px}.art{height:88px}form{padding:12px 25px 20px}.info p{display:none}}
+@media(max-height:460px){.art{display:none}.info{padding-top:12px}fieldset{margin-bottom:10px}}
 </style>
 </head><body>
 <main>
@@ -55,8 +64,12 @@ svg.line{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:roun
 <g stroke="#8ab4fa" stroke-dasharray="3 4"><path d="M153 53 95 85v22M247 53l58 32v22M200 27V8"/></g>
 <g fill="#fff" stroke="#7da8f3" stroke-width="1.6"><circle cx="95" cy="85" r="3.2"/><circle cx="305" cy="85" r="3.2"/><circle cx="135" cy="107" r="3"/><circle cx="265" cy="107" r="3"/></g>
 </svg></div>
-<div class="info"><h1><b>B514</b>虚拟实验室</h1><p>实验室成员专用，请勿转发密码</p></div>
+<div class="info"><h1>虚拟实验室</h1><p>实验室成员专用，请勿转发密码</p></div>
 <form id="auth" autocomplete="off">
+<fieldset><legend>选择实验室</legend>
+<label><input type="radio" name="lab" value="514" checked><span>B514</span></label>
+<label><input type="radio" name="lab" value="709"><span>B709</span></label>
+</fieldset>
 <label for="password">访客密码</label>
 <div class="field">
 <svg class="line" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg>
@@ -71,7 +84,7 @@ svg.line{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:roun
 // 仅在访客浏览器中解密。每次进入重新验证，服务端只接收静态文件请求。
 (()=>{
  'use strict';
- const versions={"p0":"21a51f25ba5f5f01","p1":"b0a072db422df7a0","p2":"ad0c4040839f580a","p3":"ed4e69a381363230","p4":"64b01625dd5c3026","p5":"b57c31dd8d906857","p6":"535cbfa70a4b4ce0","p7":"583ad7144342c1ae","p8":"b6fa9babaabc842b","p9":"b1c828ae1adfc32c","p10":"06e0277215c653bd","m0":"6b89b6cefaccb3b0","m1":"9ba31ade0c449c8c","m2":"f25d353b255387ca","m3":"71ca2929689a34ab","v0":"c1c17f9b9d173d73","v1":"ba3c96adbf045e45","v2":"23dd4274ab6cbfd1","v3":"c3564abd306d8b9f","v4":"340d3aae4ce7d286","v5":"2e866b1bca766612","v6":"12e7916c14ff73de","v7":"5d6c691a948da061","v8":"3d937e78c6530fa3","v9":"e4f75567a1312b5c","v10":"aecd2cea1e3b39c3","v11":"5cb4b1e7c8d90560","v12":"7ca67d8c9af874bb","v13":"2153518766e3eb86","v14":"5ef8f20c032510ef","v15":"a4c6d741b632c9d6","v16":"9fc0c3076b31d64d","v17":"40553613627733b6","v18":"eef12ae1b44328e0","v19":"3a50efdebf2d926b","v20":"965ce651c36a1883","v21":"55c61b90a2c8f02a","v22":"79e48ea9b4910741","v23":"06bc1c8e5c5a4522","v24":"a55ce3b2378a0d12","v25":"d16a14d285d0ab26","v26":"1555d5d6706f0e79","v27":"269531c4326460e2","v28":"0a4ef991e0df8e40","v29":"52ae5abdcdc2356e","c0":"b24f0c3075707dc3","c1":"a5740e6c9167155d","c2":"e77e441f14d27e15","c3":"2ebdb1c8f31dc6d9","c4":"4434290881cd4e53","c5":"7928c6020e9fff82","c6":"d77dc657f5dd971f","c7":"912a8116362e11d4","c8":"51675c917d6d1a50","c9":"56c6844b2d2a7d89","c10":"357a82e2127f4cc3","c11":"523997cd94f4aeab","c12":"0e087972d46eab1b","c13":"c7f9246cd61064ee","c14":"b5b7b1acc3fb4fac","c15":"ffa355ae058db665","c16":"66cb4d61588d574c","c17":"2c9268531394a0df","c18":"db6ae2314ccbce14","c19":"9d87082b2f0c548c","c20":"bee7c40dd3970822","c21":"24f0fa1c746f34c3","c22":"fd37fc40529c69b3","c23":"58a4bc4df823cbef","c24":"824cf91e88b3f1df","c25":"0ee1980efd20e5f1","c26":"4fef311b0c5b81ea","c27":"cdaf11c4f60b6f39","c28":"258e50d551ea2734","c29":"4819d03fe442e755","c30":"c842260b646c952e","c31":"6b207f2b0630b83b","c32":"808e7b9e3e6ea080","c33":"3e6d9e46669a6da8","c34":"b839ef48aa6987d7","c35":"b1df002c008c96b6","c36":"49f3140f9ee324a0","c37":"dd2a079c4d00823b","c38":"ed825288f4ae3e42","c39":"fd16252c37f8e40e","c40":"30d5da9578210d0d","c41":"36bdcd2435c6ee72","c42":"1d7889a5b157d860","c43":"90aa69f8e489f16e","c44":"ef8f166d157d486f","c45":"c3475d5800c76f10","c46":"b2889a228ff55825","c47":"3a9af6283fccd2df","entry":"349239870c049301"},salt=new Uint8Array([220,63,91,77,28,121,55,93,140,138,142,176,27,198,23,101]);
+ const versions={"p0":"167ffe6effa07534","p1":"65bdc3108a3f1c84","p2":"f9fd6b91dc85c137","p3":"29cf0f9a7b283b62","p4":"8974973db8ae46b6","p5":"870b7b46f7a584a5","p6":"cbd61554677402e8","p7":"9c7730f957f18273","p8":"7757a6d15f7ee819","p9":"2697b5bfcebaf3e8","p10":"575f5fff5e1e24ab","m0":"b24c0559fea52086","m1":"92fce6f43dda84ed","m2":"6da60a4c9b39b9e5","m3":"1e7ded9e2c83035a","v0":"b7fabb96e671f58a","v1":"1c4a105265191bd9","v2":"b86ff812facd0fb2","v3":"6b442064e93f5973","v4":"6aef1bd948cc12e4","v5":"3b8f0039af6e5f63","v6":"bef32994bda6205f","v7":"fb3142214980f350","v8":"69fbcf6e679dcb60","v9":"5760267d0762a7c3","v10":"aeed613a5ed2edd3","v11":"7d0d52884ba8c319","v12":"1d6013dd314e6aa0","v13":"e2e41302d9e9bb09","v14":"2011619b1739a2b0","v15":"c6fc5c9cfb2502a8","v16":"504102da3d79ddf9","v17":"3a363f59cbef49a5","v18":"50e4bc0ba508a746","v19":"a22668d359b0cebd","v20":"24982497b2ae27b2","v21":"2c857a32b6bc3cc1","v22":"9a57b1550507932f","v23":"542fdd5ae799f08a","v24":"602527aba6416ff8","v25":"7e3a3f86b06fb161","v26":"9ee3486527e66e98","v27":"8112b980c552b83f","v28":"2086c42ae1a7b7a5","v29":"96b1c279cbf68a2c","c0":"38ca0c02d0683138","c1":"717be7f184c6c640","c2":"adbc539cac165282","c3":"2df7ad2454a9d35c","c4":"ca21d03cabdb3712","c5":"1c02d52cfb717fe2","c6":"0f3e554ff8395a83","c7":"229976ef9aaea7a7","c8":"cb98a4f0db25bda5","c9":"58b831c72ea4ce1e","c10":"97fb89ad1f496cbf","c11":"e246a3e1c4d3f6f5","c12":"4973ba264a53534d","c13":"83c689cff4e4eda7","c14":"104a3f59bd1dc5f1","c15":"fa0d6e74ec46a6a2","c16":"5fba48ca85b58fa3","c17":"10fde996664d30f4","c18":"2e86a2789b52ffd6","c19":"e7cd730d82976a64","c20":"daad515af72dbe55","c21":"f1f04df3a97043c4","c22":"20c3bb8f65a9c413","c23":"70d6daee9dd89760","c24":"6c19dad219873ce9","c25":"14afe217f641ee18","c26":"6c3fd8bc5323ebe0","c27":"31492c963b9b9de3","c28":"3a2230e49c226521","c29":"6636de51e56ff90d","c30":"2e90cc5a3edc7050","c31":"10b4f2c8057087bd","c32":"f1eb70d34e721ce9","c33":"a0644bdda8c9b036","c34":"7b214995357ce616","c35":"f4e4ec978995bd61","c36":"ccaf49e118906ac7","c37":"3a939ea987096dd7","c38":"f2adc28de4bf4792","c39":"562441def0d556a1","c40":"3ed3bd05b52857f4","c41":"427b8f01cdc68233","c42":"a7f967a605633347","c43":"d9bfea340ab69696","c44":"f3fdacbb2c40b5c0","c45":"fa114311436d20ae","c46":"6ad1ec62e6218131","c47":"77ac2fa4226d8b84","r0":"ea40b5cf34871465","r1":"de8af2a7a4b275b6","r2":"1b6814c9b6a6e004","r3":"0ef5ade0a0f852f4","r4":"6817b5861f06f6fb","r5":"4174373d360e39fa","r6":"88b159c5a98efcd2","r7":"5b68ca0485977e56","r8":"c2b4a6e69f6856d1","r9":"3b1592dd4b185394","r10":"2f970d655e749bde","r11":"5da8341e489a9f43","r12":"cb1ff6a77a562897","r13":"9893da0aec811775","r14":"4a4ad72f5a50007b","r15":"003d6d0b4ad668f8","r16":"fb9b7c477abb084d","r17":"588fa8eeaf4314dc","r18":"a0e3811b3b5705df","r19":"05224f9ede405d6d","r20":"6a7fbc49b2722019","r21":"da2777e5247f103b","r22":"f3fabd33d4f141db","r23":"5cc1cd8a4265f90c","r24":"85448ec84ada661b","r25":"2285efc12363ff8e","r26":"d2551a42c6f4854d","r27":"653bbdc96eb32c94","r28":"2dafa43f4520ee77","r29":"8a32e29a88f6561d","r30":"5195cd593ff0616d","r31":"5e5bed89d9ce8dfa","r32":"722c28568c4f4668","r33":"c268c527718fe32c","r34":"7e147b939e4c99fc","r35":"e44a5dc0bca005a5","r36":"cd6962d24270638a","r37":"6ab381b10f0a49bc","r38":"5dd243e003b55e10","entry":"090479d84af38b8f"},salt=new Uint8Array([152,42,155,230,10,164,74,8,137,188,90,91,79,44,10,166]);
  const $=id=>document.getElementById(id);
  const form=$('auth'),pw=$('password'),view=$('view'),go=$('go'),notice=$('notice');
  const status=s=>{go.firstChild.textContent=s};
@@ -135,10 +148,12 @@ svg.line{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:roun
     }
     return {...movie,part,whole}
    }
+   const lab=form.elements.lab.value;
    document.open();
+   window.initialLab=lab;
    window.labPhotos=urls;
    window.loadLabManual=loadManual;
-   window.lessonMedia={resonance:stream(scene.videos.resonance),cavity:stream(scene.videos.cavity)};
+   window.lessonMedia={resonance:stream(scene.videos.resonance),cavity:stream(scene.videos.cavity),raman:stream(scene.videos.raman)};
    document.write(scene.html);document.close()
   }catch{
    pw.readOnly=false;go.disabled=false;status('进入实验室');
