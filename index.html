@@ -71,7 +71,7 @@ svg.line{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:roun
 // 仅在访客浏览器中解密。每次进入重新验证，服务端只接收静态文件请求。
 (()=>{
  'use strict';
- const versions={"p0":"58b3f9085a5433ff","p1":"3e777e105aabc396","p2":"72b30401eb909476","p3":"73a7c1903929000a","p4":"e7bd52454e5158be","p5":"d024d04580982d4c","p6":"ef19fee1daa6646c","p7":"e8a5d475a966f8c3","p8":"ef90a01ba575a0c4","p9":"8e9ce6740b40f240","m0":"ebce468ffbdb9559","m1":"fc0f1389e6a952d4","m2":"dc2beec88783ac2f","m3":"2da16df49d1bb53e","v0":"364fb299799373d3","v1":"9b3159e8a4b29b8b","v2":"e271bae4de0a3ca9","v3":"e61c9814cdc34abd","v4":"d88af595cab253a1","v5":"654dc01832f0d40a","v6":"f72d33267b4f1339","v7":"f78f3dbf75add714","v8":"a00169126a7c28b6","v9":"e72c0ee7da369995","v10":"d574fbcebc0e69af","v11":"e6eb556c3780bef8","v12":"4904542025ae53c1","v13":"69498d971c102979","v14":"0a159cfe952c339c","v15":"a5c7ca365d026c03","v16":"59b3102bb22b1d83","v17":"6109f12d0faf5cb2","v18":"34bea1c257570619","v19":"16a9f5cedd97e0c9","v20":"696dbdadd2b802cb","v21":"8ce33445a62e869d","v22":"21606c3013e15cf3","v23":"6eebcd7ffd4633e6","v24":"57c994d9f0e90a6a","v25":"6896919cad18afe1","v26":"b9593b477d99d8f7","v27":"e28a9d6aeee69861","v28":"e319d079274932c9","v29":"8823c431a3537cff","entry":"707d2d2f29dff3c9"},salt=new Uint8Array([170,42,164,234,206,232,87,41,221,83,219,204,46,220,154,238]);
+ const versions={"p0":"be908aacc4826eab","p1":"bfd5c5e4bd0bc5e5","p2":"e5468a691f6976db","p3":"2d9b99e38d529123","p4":"d2675efe35e001a1","p5":"ead1da6678957a1b","p6":"6cb22ae64e32540e","p7":"e0885216a20bfe99","p8":"90b5964b4552730a","p9":"7ab425fa407c25e8","m0":"534ce4e709feb894","m1":"9d834d41b18b12a2","m2":"331aa1fd7f106be6","m3":"471e29ab1d606b5e","v0":"5a90dacab006818f","v1":"1bfc9f6ccf4183e1","v2":"650298e2ecb76197","v3":"6f46ef27254e27f7","v4":"9c95a904538c1577","v5":"a03ad4e65fec2c2f","v6":"dd8ae98fdaeacb76","v7":"11a4722c5bdfaef5","v8":"aad454a7ccaf995a","v9":"47f5620bc7438e32","v10":"a665737a733d61c8","v11":"ac47791523238cef","v12":"380b54162f8a0cb1","v13":"0c8127298e6bcfc6","v14":"a0f219b547cb594d","v15":"299f45244a3c6ac6","v16":"a234c48b36e1fc86","v17":"d2180dc4b4a5010f","v18":"3cd99c6f15f7666c","v19":"7c9fe3d47348ea84","v20":"6ef68abe0f3a0292","v21":"148d4e4dc853abea","v22":"90406b18cba36c02","v23":"7c125d5593f481e6","v24":"8d23b318b4144402","v25":"0ba0ce70c87b540a","v26":"d48ca961bfc522fa","v27":"79a73d971db83068","v28":"f33617968c206215","v29":"bb008cbe2fb13e5c","c0":"ddfb40abb9ccbec1","c1":"eeb36019137d9033","c2":"6e00ef95c2ed276f","c3":"5e4a032750244799","c4":"c2dbf146d8545b40","c5":"dc5e4fdfeb7011e6","c6":"f0dfe02cc86473ed","c7":"0d92a9a19b60a465","c8":"9cbe787ec661149c","c9":"74af61a9589fa275","c10":"c207d51ea1b5be01","c11":"77b1b12f6d31a40b","c12":"badce43384259343","c13":"eee521175a54773e","c14":"53805ab39f05289f","c15":"c2d7c8d2c61e0813","c16":"3eb236ff1f756707","c17":"578ace65aae95554","c18":"4dac35d12f8ea8bb","c19":"177c217190d2b0a7","c20":"c104cdddba9b6a44","c21":"7ed02295b1855590","c22":"0855e2a1351e6aff","c23":"afdcbfd6690fa684","c24":"6bedf64173ee9281","c25":"099595c63f8b41e4","c26":"2311c07ccaf3fd51","c27":"c82c146ca2f55f53","c28":"34cf2f2fb4733e19","c29":"c9b428148c7b659c","c30":"b0fa4af3bffe155c","c31":"fe9c4a84335bc9d4","c32":"fc6c705e17532206","c33":"4860145882802260","c34":"4c5ef0a1871936d6","c35":"95291e2a786d720c","c36":"144bd2518698c511","c37":"bae8e391e6cfc990","c38":"2d843da3c7ebb6ce","c39":"4aa8bd7304153f1d","c40":"ed3604c53188e6da","c41":"365b8a0dc982fdc2","c42":"64048b8fdebc5693","c43":"146ec9697e15882b","c44":"e00f86651386fd71","c45":"8352e98cc11ba7ce","c46":"e142b0813bce69cd","c47":"cccdb4ca700f6485","entry":"9cf0b9f0ae8f5804"},salt=new Uint8Array([20,118,186,196,181,104,83,208,20,51,231,88,107,164,69,43]);
  const $=id=>document.getElementById(id);
  const form=$('auth'),pw=$('password'),view=$('view'),go=$('go'),notice=$('notice');
  const status=s=>{go.firstChild.textContent=s};
@@ -117,23 +117,28 @@ svg.line{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:roun
    let pending;
    const loadManual=()=>pending??=Promise.all(scene.manual.map(load)).then(parts=>new Blob(parts,{type:'application/pdf'})).catch(err=>{pending=null;throw err});
    // 仅在打开播放器后请求视频。关闭播放器后可复用已校验的分片，锁定时随页面一起清除。
-   const movie=scene.video,cache=new Map();
-   function part(i){
-    const name=i<0?movie.init:movie.parts[i];
-    if(!cache.has(name))cache.set(name,load(name).catch(err=>{cache.delete(name);throw err}));
-    return cache.get(name)
-   }
-   async function whole(){
-    const pieces=[await part(-1)];
-    for(let i=0;i<movie.parts.length;i+=4){
-     pieces.push(...await Promise.all(movie.parts.slice(i,i+4).map((_,j)=>part(i+j))))
+   function stream(movie){
+    const cache=new Map();
+    function part(i){
+     const name=i<0?movie.init:movie.parts[i];
+     if(!cache.has(name))cache.set(name,load(name).catch(err=>{cache.delete(name);throw err}));
+     return cache.get(name)
     }
-    return new Blob(pieces,{type:'video/mp4'})
+    async function whole(){
+     const pieces=[await part(-1)];
+     for(let i=0;i<movie.parts.length;i+=4){
+      pieces.push(...await Promise.all(movie.parts.slice(i,i+4).map((_,j)=>part(i+j))))
+     }
+     const blob=new Blob(pieces,{type:'video/mp4'});
+     cache.clear();
+     return blob
+    }
+    return {...movie,part,whole}
    }
    document.open();
    window.labPhotos=urls;
    window.loadLabManual=loadManual;
-   window.lessonStream={...movie,part,whole};
+   window.lessonMedia={resonance:stream(scene.videos.resonance),cavity:stream(scene.videos.cavity)};
    document.write(scene.html);document.close()
   }catch{
    pw.readOnly=false;go.disabled=false;status('进入实验室');
